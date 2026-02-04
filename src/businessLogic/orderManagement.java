@@ -8,13 +8,11 @@ public class orderManagement {
 	
 	public orderManagement() {
 	}
-	public void showAllOrders() {
-		for(order v:orderList) {
-			System.out.println(v.getOrderNumber());
-			System.out.println(v.getCostumerName());
-			System.out.println(v.getOrderProducts());
-			System.out.println(v.getTotal());
-		}
+	public ArrayList<order> getOrderList() {
+		return orderList;
+	}
+	public void setOrderList(ArrayList<order> orderList) {
+		this.orderList = orderList;
 	}
 	public void addOrder(order order) {
 		orderList.add(order);

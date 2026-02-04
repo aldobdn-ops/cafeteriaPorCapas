@@ -7,7 +7,6 @@ import model.product;
 public class productManagement {
 	
 	private ArrayList <product> productStorage = new ArrayList<product>();
-	private order orderValidator= new order();
 	public productManagement() {
 		loadProducts();
 	}
@@ -29,10 +28,10 @@ public class productManagement {
 	 * @return
 	 */
 
-	public product searchProductInMenu(String nombreProducto) {
-		for(product v:productStorage) {
-			if(v.getProductName().equalsIgnoreCase(nombreProducto.trim())) {
-				return v;
+	public product searchProductInMenu(String productName) {
+		for(product currentProductOrder:productStorage) {
+			if(currentProductOrder.getProductName().equalsIgnoreCase(productName.trim())) {
+				return currentProductOrder;
 			}
 		}
 		return null;

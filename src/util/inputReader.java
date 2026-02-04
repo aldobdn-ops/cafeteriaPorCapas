@@ -11,7 +11,7 @@ public class inputReader {
 				/**System.out.println(texto);**/
 				while (!sc.hasNextInt()) {
 					
-					System.out.print("Valor inválido. Intente de nuevo: ");
+					System.out.println("Valor inválido. Intente de nuevo: ");
 					sc.next();
 				}
 				return sc.nextInt();
@@ -28,7 +28,7 @@ public class inputReader {
 				return sc.nextDouble();
 			}
 			public static String readString(String input) {
-				System.out.print(input);
+				System.out.println(input);
 				return sc.next();
 			}
 }

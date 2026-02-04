@@ -1,43 +1,37 @@
 package views;
 
+import java.security.PublicKey;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 import businessLogic.productManagement;
 import model.order;
+import model.product;
 import util.inputReader;
 
 public class cafeteriaView {
-		private productManagement productManager;
+		
 		private Scanner sc = new Scanner(System.in);
-		private order orderCreator= new order();
 		private inputReader inputManager = new inputReader();
+		
 		public cafeteriaView() {
+			this.inputManager= new inputReader();
+			this.sc= new Scanner(System.in);
 			
 		}
-		public cafeteriaView(productManagement productManager ) {
-			this.productManager=productManager;
-			
+		/**funcion para mostrar menu y devolver opcion numerica pasada por el usuario
+		 * 
+		 * @param ShowMenu
+		 * @return opcion escogida por el usuario
+		 */
+		public int showMenuAndReturnUserOption(Runnable ShowMenu) {
+			ShowMenu.run();
+			return inputManager.readEntero();
 		}
-		public void start() {
-			int opcion;
-			do {
-				
-				loadStartMenu();
-				opcion=sc.nextInt();
-	
-				switch (opcion) {
-				//case 1 -> addOrder();
-				//case 2 -> mostrarPedidos();
-				//case 3 -> mostrarMenuProductos();
-				//case 4 -> atenderPedido();
-				default -> System.out.println("Opcion invalida.");
-				}
-	
-			} while (opcion != 0);
-			System.out.println("Saliendo...");
-				
-	}
-		public static void loadStartMenu() {
+		/**
+		 * funcion para mostrar menu principal
+		 */
+		public void showMainMenu() {
 			System.out.println("===================================");
 		    System.out.println("     ☕ Bienvenido a la Cafetería ☕");
 		    System.out.println("===================================");
@@ -49,11 +43,32 @@ public class cafeteriaView {
 		    System.out.println("===================================");
 		    System.out.print("Seleccione una opción: ");
 		}
-		public void addOrder() {
-			String costumerName = inputManager.readString("Introduzca el nombre del cliente");
-			String pedidoCliente= inputManager.readString("Introduzca el pedido");
-			order orderCreator.getOrderNumber()++= new order(costumerName,pedidoCliente);
+		/**
+		 * funcion para preguntar al cliente una respues en texto y devolver respuesta
+		 * @param question pregunta al cliente
+		 */
+		public String askCustomerAndGetAnswer(String question) {
+			return inputReader.readString(question);
+		}
+		public String askForProducts(){
+			return inputReader.readString("Que desea tomar? (introduzca productos de uno en uno). Fin para finalizar pedido:");
+		}
+		/**
+		 * funcion para mostrar todas los pedidos del arraylist de pedidos
+		 * @param mainOrderList
+		 */
+		public void showAllOrders(ArrayList<order> mainOrderList) {
 			
-			
+			for(order order:mainOrderList) {
+				System.out.println(order.getCustomerName());
+				System.out.println("Numero de pedido:" +order.getOrderNumber());
+				showOrderProducts(order);
+				
+		}
+		}
+		public void showOrderProducts(order order) {
+			for(product p:order.getOrderProducts()) {
+				System.out.println(p.getProductName());
+			}
 		}
 }

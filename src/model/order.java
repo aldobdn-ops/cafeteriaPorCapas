@@ -5,25 +5,30 @@ import java.util.ArrayList;
 import businessLogic.productManagement;
 
 public class order {
-	private product product;
-	private String costumerName;
+	private String customerName;
 	private ArrayList<product> orderProducts= new ArrayList<product>();       // Productos del pedido
     private double total;                   // Total calculado
-    private productManagement productManager=new productManagement();
-	private int orderNumber;
+    private static int orderNumber=0;
           
 	public order(){
 	}
-	public order(String product,String costumerName,int orderNumber) {
+	public order(ArrayList<product> orderProducts,String costumerName) {
 		
-		if(product==null|product.trim().isEmpty()) {
-			throw new IllegalArgumentException("El producto no puede estar vacío");
+		if(orderProducts==null) {
+			throw new IllegalArgumentException("El producto no está disponible");
 		}
-		this.orderNumber=orderNumber;
-		this.product=productManager.searchProductInMenu(product);
+		this.orderProducts=orderProducts;
 		setCostumerName(costumerName);
+		this.orderNumber=orderNumber;
+		orderNumber++;
 	}
 	
+	public static int getOrderNumber() {
+		return orderNumber;
+	}
+	public static void setOrderNumber(int orderNumber) {
+		order.orderNumber = orderNumber;
+	}
 	private void showOrderProducts(order order) { //TODO	terminar el showOrder
 		System.out.println("La lista de productos es :");
 		for(product v:order.orderProducts) {
@@ -31,26 +36,14 @@ public class order {
 		   
 	   }
 	}
-	public int getOrderNumber() {
-		return orderNumber;
-	}
-	public void setOrderNumber(int orderNumber) {
-		this.orderNumber = orderNumber;
-	}
-	public product getProduct() {
-		return product;
-	}
-	public void setProduct(product product) {
-		this.product = product;
-	}
-	public String getCostumerName() {
-		return costumerName;
+	public String getCustomerName() {
+		return customerName;
 	}
 	public void setCostumerName(String costumerName) {
 		if(costumerName==null|costumerName.trim().isEmpty()) {
 			throw new IllegalArgumentException("Nombre de cliente requerido");
 		}
-		this.costumerName = costumerName;
+		this.customerName = costumerName;
 	}
 	public ArrayList<product> getOrderProducts() {
 		return orderProducts;
@@ -64,6 +57,4 @@ public class order {
 	public void setTotal(double total) {
 		this.total = total;
 	}
-	
-	
 }
