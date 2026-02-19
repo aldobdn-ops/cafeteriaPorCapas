@@ -2,49 +2,56 @@ package model;
 
 import java.util.ArrayList;
 
+import ObjectFactory.ObjectBuilder;
+import businessLogic.orderManagement;
 import businessLogic.productManagement;
-
+/**
+ * clase pedido representa el modelo pedido contiene sus atributos
+ * y se forma con una estructura de productos que formara parte del pedido
+ */
 public class order {
 	private String customerName;
 	private ArrayList<product> orderProducts= new ArrayList<product>();       // Productos del pedido
-    private double total;                   // Total calculado
-    private static int orderNumber=0;
-          
-	public order(){
+    private double total;                   
+    private static int orderNumber=1;
+    private int orderId;
+    private orderManagement orderManager;
+    private Customer customer;
+    private ObjectBuilder oBuilder;
+	public order() {	
 	}
-	public order(ArrayList<product> orderProducts,String costumerName) {
+    public order(ArrayList<product> orderProducts,Customer customer,ObjectBuilder oBuilder) {
 		
-		if(orderProducts==null) {
-			throw new IllegalArgumentException("El producto no está disponible");
+		if(orderProducts==null|orderProducts.isEmpty()) {
+			throw new IllegalArgumentException("No ha sido posible crear el pedido");
 		}
+		
 		this.orderProducts=orderProducts;
-		setCostumerName(costumerName);
-		this.orderNumber=orderNumber;
+		this.customer=customer;
+		this.orderId=orderNumber;
+		this.orderManager=oBuilder.getOrderManagement();
+		this.oBuilder=oBuilder;
 		orderNumber++;
+		
 	}
 	
-	public static int getOrderNumber() {
+	public Customer getCustomer() {
+		return customer;
+	}
+
+	public int getOrderId() {
+		return orderId;
+	}
+	public void setOrderId(int orderId) {
+		this.orderId = orderId;
+	}
+	public int getOrderNumber() {
 		return orderNumber;
 	}
 	public static void setOrderNumber(int orderNumber) {
 		order.orderNumber = orderNumber;
 	}
-	private void showOrderProducts(order order) { //TODO	terminar el showOrder
-		System.out.println("La lista de productos es :");
-		for(product v:order.orderProducts) {
-		   System.out.println("-"+v.getProductName());
-		   
-	   }
-	}
-	public String getCustomerName() {
-		return customerName;
-	}
-	public void setCostumerName(String costumerName) {
-		if(costumerName==null|costumerName.trim().isEmpty()) {
-			throw new IllegalArgumentException("Nombre de cliente requerido");
-		}
-		this.customerName = costumerName;
-	}
+
 	public ArrayList<product> getOrderProducts() {
 		return orderProducts;
 	}
@@ -56,5 +63,30 @@ public class order {
 	}
 	public void setTotal(double total) {
 		this.total = total;
+	}
+	
+	public void setCustomer(Customer customer) {
+		this.customer = customer;
+	}
+	public void addProduct(product product) {
+		orderProducts.add(product);
+	}
+	@Override
+	/**
+	 * funcion para formatear el pedido
+	 */
+	public String toString() {
+		return """
+	            
+	            ╔══════════════════════════════════════╗
+	            ║              PEDIDO : %d             ║
+	            ╠══════════════════════════════════════╣
+	            ║  Nombre:   %s
+	            ║  Precio total pedido : %.2f €
+	            ║  Kcal total del pedido:  %d kcal
+	            ║  Contenido total pedido: %s
+	            ╚══════════════════════════════════════╝
+	            """.formatted(getOrderId(),customer.getCustomerName(), orderManager.orderAmountCalculator(this), orderManager.kcalAmountCalculator(this),orderManager.revealAllProducts(this) );
+
 	}
 }

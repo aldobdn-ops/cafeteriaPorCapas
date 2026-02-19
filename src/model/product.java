@@ -1,14 +1,16 @@
 package model;
-
-import java.util.ArrayList;
-
-public class product {
+/**
+ * clase abstracta producto contiene todo lo que tendran todos los productos
+ * y luego heredaran cada uno con la posiblidad de añadir sus particulares atributos
+ */
+public abstract class product {
 
 	private String productName; // no puede ser null ni vacio
 	private double productPrice;// debe ser mayor que 0
 	private int productKcal;
-	public product(){
-		
+	protected String category;
+	
+	public product(){	
 	}
 	/**
 	 * construye productos con nombre y precio
@@ -16,14 +18,16 @@ public class product {
 	 * @param productPrice
 	 * @param productKcal
 	 */
+	public product(String productName,double productPrice){
+        
+		setProductName(productName);
+		setProductPrice(productPrice);
+	}
 	public product(String productName,double productPrice,int productKcal){
 		                                                                             
 		setProductName(productName);
 		setProductPrice(productPrice);
 		setProductKcal(productKcal);;
-	}
-	private product buildProduct(String productName,double productPrice,int productKcal) {
-		return new product (productName,productPrice,productKcal);
 	}
 	public String getProductName() {
 		return productName;
@@ -43,17 +47,29 @@ public class product {
 		}
 		this.productPrice = productPrice;
 	}
-	public int getProductKcal() {
-		
+	public int getProductKcal() {	
 		return productKcal;
 	}
 	public void setProductKcal(int productKcal) {
-		if(productKcal==0) {
+		if(productKcal<0) {
 			throw new IllegalArgumentException("Las kcal no pueden estar vacias");
 		}
 		this.productKcal = productKcal;
 	}
-		//TODO aplicar toString sobrescibirlo con override 
-		//añadir metodo para añadir productos al pedido
-		//
+	public abstract String getCategory();
+	@Override
+	public String toString() {
+		return """
+	            
+	            ╔══════════════════════════════════════╗
+	            ║              PRODUCTO                ║
+	            ╠══════════════════════════════════════╣
+	            ║  Nombre:   %s
+	            ║  Precio:   %.2f €
+	            ║  Kcal:    %d kcal
+	            ╚══════════════════════════════════════╝
+	            """.formatted(productName, productPrice, productKcal);
+
+	}
+	
 }
